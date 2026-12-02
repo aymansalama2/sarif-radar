@@ -1,0 +1,14 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [{
+    "tool": {"driver": {"name": "DemoScanner", "rules": [
+      {"id": "PY001", "name": "Unsafe eval", "properties": {"security-severity": "8.0"}},
+      {"id": "JS001", "name": "Missing output encoding", "properties": {"security-severity": "4.2"}}
+    ]}},
+    "results": [
+      {"ruleId": "PY001", "level": "error", "message": {"text": "Avoid eval on untrusted input"}, "locations": [{"physicalLocation": {"artifactLocation": {"uri": "app.py"}}}]},
+      {"ruleId": "JS001", "level": "warning", "message": {"text": "Encode user-controlled output"}, "locations": [{"physicalLocation": {"artifactLocation": {"uri": "web.js"}}}]}
+    ]
+  }]
+}
